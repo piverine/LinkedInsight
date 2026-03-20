@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkedInSight Settings</title>
+    <link rel="stylesheet" href="styles/options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>LinkedInSight Settings</h1>
+      <form id="settingsForm" class="form">
+        <label>
+          Gemini API Key
+          <input id="geminiKey" type="password" autocomplete="off" placeholder="AIza..." />
+        </label>
+
+        <label>
+          Number of insights (1-10)
+          <input id="numInsights" type="number" min="1" max="10" />
+        </label>
+
+        <label>
+          Gemini Model (optional)
+          <input id="geminiModel" type="text" autocomplete="off" placeholder="gemini-2.0-flash" />
+        </label>
+
+        <label class="checkbox">
+          <input id="autoRun" type="checkbox" />
+          Auto-run on LinkedIn feed load
+        </label>
+
+        <label>
+          Telegram Bot Token (optional)
+          <input id="tgToken" type="text" autocomplete="off" placeholder="123456:ABC..." />
+        </label>
+
+        <label>
+          Telegram Chat ID (optional)
+          <input id="tgChatId" type="text" autocomplete="off" placeholder="123456789" />
+        </label>
+
+        <button id="testTelegramBtn" type="button">Test Telegram Connection</button>
+        <button type="submit">Save Settings</button>
+      </form>
+
+      <details class="help">
+        <summary>How to get Telegram token and chat ID</summary>
+        <ol>
+          <li>Create a bot with @BotFather and copy the bot token.</li>
+          <li>Open a chat with your bot and send any message.</li>
+          <li>Open <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> and copy the <code>chat.id</code>.</li>
+        </ol>
+      </details>
+
+      <p id="status"></p>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

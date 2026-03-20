@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkedInSight</title>
+    <link rel="stylesheet" href="styles/popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <h1>LinkedInSight</h1>
+        <p>Top AI insights from your LinkedIn feed</p>
+      </header>
+
+      <section class="controls">
+        <button id="scanBtn" class="btn primary">Scan Feed</button>
+        <button id="copyBtn" class="btn">Copy All</button>
+        <button id="telegramBtn" class="btn">Send to Telegram</button>
+      </section>
+
+      <p id="status" class="status">Ready</p>
+      <section id="insights" class="insights"></section>
+      <details class="sent-posts-wrap">
+        <summary>Sent Posts to Gemini</summary>
+        <section id="sentPosts" class="sent-posts"></section>
+      </details>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedInSight",
+  "description": "Scrape LinkedIn feed posts and generate AI-powered insight summaries.",
+  "version": "1.0.0",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.telegram.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/feed*"],
+      "js": ["utils/scraper.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "LinkedInSight",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}
